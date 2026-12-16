@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farizqi — Customer Support, Technical Support & Virtual Assistant</title>
+  <meta name="description" content="Portfolio of Farizqi — Remote Customer Support, Tier 1-2 Technical Support, Network Operations, and Virtual Assistant based in Sidoarjo, Indonesia (UTC+7)." />
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              900: '#134e4a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Styles for Smooth Transitions & Print Optimization -->
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Subtle background grid pattern */
+    .bg-grid-pattern {
+      background-size: 32px 32px;
+      background-image: linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    }
+    .dark .bg-grid-pattern {
+      background-image: linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+    /* Print / Save as PDF Optimization */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 11pt;
+      }
+      section {
+        page-break-inside: avoid;
+        padding-top: 1rem !important;
+        padding-bottom: 1rem !important;
+      }
+      .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl {
+        box-shadow: none !important;
+      }
+      .border {
+        border-color: #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-teal-500 selection:text-white">
+
+  <!-- Toast Notification Box (Replaces alert()) -->
+  <div id="toast-notification" class="no-print fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 dark:bg-slate-800 text-white px-4 py-3 rounded-xl shadow-lg border border-slate-700 flex items-center gap-3 text-sm font-medium">
+      <span class="w-2.5 h-2.5 rounded-full bg-teal-400 animate-pulse"></span>
+      <span id="toast-message">Copied to clipboard!</span>
+    </div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="no-print sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand / Monogram -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-500 to-sky-600 text-white font-bold flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          F
+        </div>
+        <div class="flex flex-col">
+          <span class="font-bold text-slate-900 dark:text-white tracking-tight leading-none">Farizqi</span>
+          <span class="text-[11px] font-mono-code text-teal-600 dark:text-teal-400 mt-0.5">UTC+7 • Remote Ready</span>
+        </div>
+      </a>
+
+      <!-- Desktop Anchor Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#about" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors" data-i18n="nav_about">About</a>
+        <a href="#skills" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors" data-i18n="nav_skills">Competencies</a>
+        <a href="#experience" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors" data-i18n="nav_projects">Experience</a>
+        <a href="#samples" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors" data-i18n="nav_samples">Work Samples</a>
+        <a href="#education" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors" data-i18n="nav_edu">Education</a>
+      </nav>
+
+      <!-- Controls: Language Toggle, Theme Toggle, Print PDF -->
+      <div class="flex items-center gap-2">
+        <!-- Bilingual Toggle (EN / ID) -->
+        <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-900 p-1 border border-slate-200 dark:border-slate-800" role="group" aria-label="Language Switcher">
+          <button id="btn-lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-800 text-teal-600 dark:text-teal-400 shadow-sm">
+            EN
+          </button>
+          <button id="btn-lang-id" onclick="setLanguage('id')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+            ID
+          </button>
+        </div>
+
+        <!-- Dark / Light Mode Toggle -->
+        <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400 border border-slate-200 dark:border-slate-800 transition-colors">
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5"></circle>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Print / Save PDF Button -->
+        <button onclick="window.print()" title="Print or Save as PDF" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold hover:opacity-90 transition-opacity shadow-sm">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span data-i18n="btn_pdf">Save PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative bg-grid-pattern border-b border-slate-200/80 dark:border-slate-800/80 pt-12 pb-14 sm:pt-16 sm:pb-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <!-- Availability Badge -->
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800/70 text-teal-700 dark:text-teal-300 text-xs font-medium mb-6">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-teal-500"></span>
+        </span>
+        <span data-i18n="hero_badge">Open for Remote Roles • Full-Time / Part-Time</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Main Hero Text -->
+        <div class="lg:col-span-8">
+          <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-3">
+            Farizqi
+          </h1>
+          <p class="text-lg sm:text-xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-sky-600 dark:from-teal-400 dark:to-sky-400 mb-4">
+            Customer Support &nbsp;|&nbsp; Technical Support &nbsp;|&nbsp; Virtual Assistant
+          </p>
+          
+          <!-- Location & Timezone Meta -->
+          <div class="flex flex-wrap items-center gap-y-2 gap-x-5 text-sm text-slate-600 dark:text-slate-400 mb-7">
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-teal-600 dark:text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              Sidoarjo, East Java, Indonesia
+            </span>
+            <span class="inline-flex items-center gap-1.5 font-mono-code text-xs bg-slate-100 dark:bg-slate-900 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-800">
+              <svg class="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              WIB (UTC+7) • <span id="live-clock">--:--</span>
+            </span>
+          </div>
+
+          <!-- Action CTA Buttons -->
+          <div class="no-print flex flex-wrap items-center gap-3">
+            <a href="mailto:apriliant.f20@gmail.com" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm shadow-sm transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <span data-i18n="cta_email">Email Me</span>
+            </a>
+
+            <button onclick="copyContact('apriliant.f20@gmail.com', 'Email address')" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium text-sm border border-slate-200 dark:border-slate-700 shadow-sm transition-all">
+              <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span data-i18n="cta_copy">Copy Email</span>
+            </button>
+
+            <a href="https://wa.me/6285117119321" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium text-sm border border-slate-200 dark:border-slate-700 shadow-sm transition-all">
+              <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+              <span>WhatsApp</span>
+            </a>
+
+            <button onclick="window.print()" class="sm:hidden inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold text-sm shadow-sm">
+              <span data-i18n="btn_pdf">Save PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Snapshot Card -->
+        <div class="lg:col-span-4">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="text-xs font-mono-code uppercase tracking-wider text-slate-400 mb-3" data-i18n="snap_title">Operational Snapshot</div>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
+                <span class="text-xs text-slate-500 dark:text-slate-400" data-i18n="snap_1_label">ISP Subscriber Base</span>
+                <span class="text-sm font-bold text-slate-900 dark:text-white font-mono-code">~600 Users</span>
+              </div>
+              <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
+                <span class="text-xs text-slate-500 dark:text-slate-400" data-i18n="snap_2_label">Support Tier</span>
+                <span class="text-sm font-bold text-teal-600 dark:text-teal-400 font-mono-code">Tier 1 & Tier 2</span>
+              </div>
+              <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
+                <span class="text-xs text-slate-500 dark:text-slate-400" data-i18n="snap_3_label">Channels Handled</span>
+                <span class="text-sm font-bold text-slate-900 dark:text-white font-mono-code">Chat, Voice, On-Site</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-slate-500 dark:text-slate-400" data-i18n="snap_4_label">Languages</span>
+                <span class="text-sm font-bold text-slate-900 dark:text-white font-mono-code">ID (Native), EN (Working)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Container -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-16">
+
+    <!-- 1. About Me Section -->
+    <section id="about" class="scroll-mt-24">
+      <div class="flex items-center gap-2.5 mb-4">
+        <span class="w-8 h-1 rounded-full bg-teal-500"></span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white" data-i18n="about_heading">About Me</h2>
+      </div>
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-base sm:text-[17px]" data-i18n="about_p1">
+          Detail-oriented operational and technical support specialist with hands-on experience managing multi-channel customer inquiries, troubleshooting Tier-1 and Tier-2 internet connectivity issues, and streamlining daily digital workflows. Proven ability to bridge the gap between complex technical systems and everyday users through clear, empathetic communication and structured documentation.
+        </p>
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-base sm:text-[17px] mt-4" data-i18n="about_p2">
+          Experienced working across distributed operational teams—coordinating between field technicians, NOC engineers, and administrative staff—while independently managing digital storefronts and building lightweight workflow automations using Google Apps Script.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. Core Competencies Grid -->
+    <section id="skills" class="scroll-mt-24">
+      <div class="flex items-center gap-2.5 mb-6">
+        <span class="w-8 h-1 rounded-full bg-teal-500"></span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white" data-i18n="skills_heading">Core Competencies</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1: Customer & Remote Support -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-teal-500/50 transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-teal-50 dark:bg-teal-950/80 text-teal-600 dark:text-teal-400 flex items-center justify-center mb-4 border border-teal-100 dark:border-teal-900">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2" data-i18n="skill_cat_1">Customer & Remote Support</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4" data-i18n="skill_desc_1">Frontline communication, structured ticket handling, and clear documentation.</p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Multi-Channel (Chat, Phone, Email)</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Ticket Triage & Escalation</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Technical Writing</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">SOP Documentation</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Customer Onboarding</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Technical & Networking -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-sky-500/50 transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-sky-50 dark:bg-sky-950/80 text-sky-600 dark:text-sky-400 flex items-center justify-center mb-4 border border-sky-100 dark:border-sky-900">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+              <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+              <line x1="6" y1="6" x2="6.01" y2="6"></line>
+              <line x1="6" y1="18" x2="6.01" y2="18"></line>
+            </svg>
+          </div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2" data-i18n="skill_cat_2">Technical & Networking</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4" data-i18n="skill_desc_2">ISP field diagnostics, routing protocols, and network monitoring environments.</p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono-code font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">TCP/IP & Subnetting</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono-code font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">VLAN / OSPF / BGP</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono-code font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">FTTH Basics</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono-code font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">MikroTik (Winbox)</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono-code font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">The Dude</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono-code font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Cisco Packet Tracer & PNETLab</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Systems & Productivity -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-indigo-500/50 transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4 border border-indigo-100 dark:border-indigo-900">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2" data-i18n="skill_cat_3">Systems & Productivity</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4" data-i18n="skill_desc_3">Cross-platform OS diagnostics, administrative tools, and workflow scripting.</p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Windows OS & Ubuntu Linux</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Hardware/Software Diagnostics</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Google Workspace</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Microsoft Office</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Notion</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono-code font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Google Apps Script</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Featured Experience & Projects (With Interactive Category Filter) -->
+    <section id="experience" class="scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-1 rounded-full bg-teal-500"></span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white" data-i18n="exp_heading">Featured Experience & Projects</h2>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div class="no-print flex flex-wrap gap-1.5" role="tablist" aria-label="Project Categories">
+          <button onclick="filterProjects('all')" data-filter="all" class="filter-btn active px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-600 text-white shadow-sm transition-all" data-i18n="filter_all">
+            All
+          </button>
+          <button onclick="filterProjects('support')" data-filter="support" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-teal-500 transition-all" data-i18n="filter_support">
+            Support & IT
+          </button>
+          <button onclick="filterProjects('networking')" data-filter="networking" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-teal-500 transition-all" data-i18n="filter_network">
+            Networking
+          </button>
+          <button onclick="filterProjects('ecommerce')" data-filter="ecommerce" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-teal-500 transition-all" data-i18n="filter_ecom">
+            E-Commerce & Automation
+          </button>
+        </div>
+      </div>
+
+      <!-- Experience & Projects List -->
+      <div class="space-y-5" id="projects-container">
+
+        <!-- Item 1: AlifNET Group -->
+        <article data-category="support networking" class="project-card bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm transition-all">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800">Support & ISP Ops</span>
+                <span class="text-xs font-mono-code text-slate-400">~600 Active Subscribers • 12-Person Team</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white" data-i18n="exp1_title">Multi-Channel ISP Operations & Technical Support</h3>
+              <p class="text-sm font-medium text-teal-600 dark:text-teal-400">PT Alif Investama Teknologi Indonesia (AlifNET Group) — Sidoarjo</p>
+            </div>
+          </div>
+          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside marker:text-teal-500">
+            <li data-i18n="exp1_b1">Handled daily inbound calls, live chat inquiries, and on-site connectivity troubleshooting for ~600 residential and SME broadband subscribers.</li>
+            <li data-i18n="exp1_b2">Diagnosed basic router, Wi-Fi, and optical network terminal (ONT) issues while translating technical instructions into simple steps for non-technical users.</li>
+            <li data-i18n="exp1_b3">Managed support tickets, logged diagnostic findings, and escalated complex outages to NOC engineers across MixRadius, Yeastar Linkus, Telegram, and Winbox.</li>
+          </ul>
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5">
+            <span class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">MixRadius</span>
+            <span class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Yeastar Linkus</span>
+            <span class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Winbox</span>
+            <span class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Telegram Ops</span>
+            <span class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">FTTH</span>
+          </div>
+        </article>
+
+        <!-- Item 2: PNETLab Simulation -->
+        <article data-category="networking" class="project-card bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm transition-all">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800">Network Lab Project</span>
+                <span class="text-xs font-mono-code text-slate-400">Multi-Router Topology</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white" data-i18n="exp2_title">End-to-End Enterprise Network Lab Simulation (PNETLab)</h3>
+              <p class="text-sm font-medium text-sky-600 dark:text-sky-400" data-i18n="exp2_sub">Self-Directed Network Engineering Lab</p>
+            </div>
+          </div>
+          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside marker:text-sky-500">
+            <li data-i18n="exp2_b1">Designed and deployed a multi-router enterprise topology using MikroTik RouterOS (CHR) and Cisco switches inside PNETLab.</li>
+            <li data-i18n="exp2_b2">Configured VLAN segmentation, Inter-VLAN routing, DHCP servers, dynamic OSPF routing, and NAT rules to simulate branch-to-core traffic.</li>
+            <li data-i18n="exp2_b3">Verified packet flow, subnet isolation, and routing table convergence across simulated network segments.</li>
+          </ul>
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5">
+            <span class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">MikroTik CHR</span>
+            <span class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Cisco Switch</span>
+            <span class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">VLAN & Inter-VLAN</span>
+            <span class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">OSPF</span>
+            <span class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">DHCP & NAT</span>
+          </div>
+        </article>
+
+        <!-- Item 3: School IT Administrator -->
+        <article data-category="support" class="project-card bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm transition-all">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800">IT Administration</span>
+                <span class="text-xs font-mono-code text-slate-400">Sole IT Support</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white" data-i18n="exp3_title">School IT Infrastructure & Exam System Administration</h3>
+              <p class="text-sm font-medium text-teal-600 dark:text-teal-400">MTs Maarif NU Tanggulangin — Sidoarjo</p>
+            </div>
+          </div>
+          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside marker:text-teal-500">
+            <li data-i18n="exp3_b1">Served as the sole IT Administrator responsible for maintaining Windows desktops, laptops, local networks, and peripheral hardware.</li>
+            <li data-i18n="exp3_b2">Prepared, configured, and monitored computer-based testing (CBT) servers and client workstations to ensure zero downtime during exam periods.</li>
+            <li data-i18n="exp3_b3">Provided hands-on technical support and digital workflow assistance to teachers and school administrative staff.</li>
+          </ul>
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5">
+            <span class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Windows Diagnostics</span>
+            <span class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Hardware Repair</span>
+            <span class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">LAN Administration</span>
+            <span class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">CBT Exam Readiness</span>
+          </div>
+        </article>
+
+        <!-- Item 4: E-Commerce Storefronts -->
+        <article data-category="ecommerce support" class="project-card bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm transition-all">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">E-Commerce & CX</span>
+                <span class="text-xs font-mono-code text-slate-400">Founder & Operator</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white" data-i18n="exp4_title">E-Commerce Storefront & Customer Operations</h3>
+              <p class="text-sm font-medium text-amber-600 dark:text-amber-400">FatherLab (<a href="https://shopee.co.id/fatherlab" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-500">Shopee.co.id/fatherlab</a>) & mamamika</p>
+            </div>
+          </div>
+          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside marker:text-amber-500">
+            <li data-i18n="exp4_b1">Built and operated two independent Shopee storefronts specializing in handcrafted genuine leather goods (FatherLab) and custom clear PVC bags (mamamika).</li>
+            <li data-i18n="exp4_b2">Handled pre-sale buyer inquiries, order tracking updates, and post-purchase support directly via live chat with responsive communication standards.</li>
+            <li data-i18n="exp4_b3">Managed product copywriting, visual assets, pricing promotions, inventory tracking, and order fulfillment workflows.</li>
+          </ul>
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5">
+            <span class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Customer Chat Support</span>
+            <span class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Catalog & Copywriting</span>
+            <span class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Order Fulfillment</span>
+          </div>
+        </article>
+
+        <!-- Item 5: Workflow Automation & Systems Analysis -->
+        <article data-category="ecommerce" class="project-card bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm transition-all">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">Automation & Research</span>
+                <span class="text-xs font-mono-code text-slate-400">Google Apps Script • Work System Theory</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white" data-i18n="exp5_title">Workflow Automation & Multi-Tool Operations Analysis</h3>
+              <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400" data-i18n="exp5_sub">Operational Productivity & Information Systems Thesis Research</p>
+            </div>
+          </div>
+          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside marker:text-indigo-500">
+            <li data-i18n="exp5_b1">Developed lightweight automation scripts using Google Apps Script to streamline repetitive daily operational reporting and spreadsheet updates.</li>
+            <li data-i18n="exp5_b2">Conducted structured workflow analysis on multi-tool ISP operations (MixRadius, Yeastar Linkus, Telegram, Winbox, The Dude) using Work System Theory to identify tool misfits and practical workarounds.</li>
+          </ul>
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5">
+            <span class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Google Apps Script</span>
+            <span class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Process Documentation</span>
+            <span class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Work System Theory</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 4. Interactive Work Samples / Documentation Case Studies -->
+    <section id="samples" class="scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-1 rounded-full bg-teal-500"></span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white" data-i18n="samples_heading">Interactive Work Samples</h2>
+        </div>
+        <span class="text-xs font-mono-code text-slate-500 dark:text-slate-400" data-i18n="samples_hint">Click any sample below to inspect documentation style</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Sample 1 Card -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono-code font-semibold bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800">
+                Sample #01 • Customer SOP
+              </span>
+              <span class="text-xs text-slate-400">Tier-1 Guide</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2" data-i18n="sample1_title">Customer-Facing Wi-Fi & ONT Troubleshooting Guide</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mb-5" data-i18n="sample1_desc">
+              A clear, jargon-free step-by-step guide used to help non-technical home subscribers resolve slow speeds or red LOS indicators before dispatching a technician.
+            </p>
+          </div>
+          <button onclick="openSampleModal('sample1')" class="no-print w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-teal-600 hover:text-white dark:hover:bg-teal-600 text-slate-800 dark:text-slate-200 text-xs font-semibold transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            <span data-i18n="btn_view_sample">Read Full Sample Document</span>
+          </button>
+        </div>
+
+        <!-- Sample 2 Card -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono-code font-semibold bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800">
+                Sample #02 • NOC Escalation Log
+              </span>
+              <span class="text-xs text-slate-400">Tier-2 Handoff</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2" data-i18n="sample2_title">Structured Ticket Escalation Template (Support to NOC)</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mb-5" data-i18n="sample2_desc">
+              Standardized diagnostic summary format capturing PPPoE session status, optical RX power, ping/traceroute results, and affected ODP area for rapid NOC resolution.
+            </p>
+          </div>
+          <button onclick="openSampleModal('sample2')" class="no-print w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-600 hover:text-white dark:hover:bg-sky-600 text-slate-800 dark:text-slate-200 text-xs font-semibold transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <polyline points="4 17 10 11 4 5"></polyline>
+              <line x1="12" y1="19" x2="20" y2="19"></line>
+            </svg>
+            <span data-i18n="btn_view_sample">Read Full Sample Document</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Education & Certifications -->
+    <section id="education" class="scroll-mt-24">
+      <div class="flex items-center gap-2.5 mb-6">
+        <span class="w-8 h-1 rounded-full bg-teal-500"></span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white" data-i18n="edu_heading">Education & Certifications</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Education Card -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+            </div>
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded text-[11px] font-mono-code bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 mb-1.5" data-i18n="edu_status">In Progress • Thesis Stage</span>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white" data-i18n="edu_degree">B.S. in Information Systems (S1 Sistem Informasi)</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-0.5">Universitas Negeri Surabaya (UNESA)</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed" data-i18n="edu_thesis">
+                Thesis Focus: Employee experience in multi-tool operational workflows using Work System Theory, misfits, and workarounds.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certification Card -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-orange-50 dark:bg-orange-950/60 text-orange-600 dark:text-orange-400 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="7"></circle>
+                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+              </svg>
+            </div>
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded text-[11px] font-mono-code bg-orange-50 dark:bg-orange-950 text-orange-700 dark:text-orange-300 mb-1.5">Online Certification</span>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">HubSpot Academy</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-0.5">CRM & Customer Support Fundamentals</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed" data-i18n="cert_desc">
+                Certified training in customer lifecycle communication, CRM ticket management, and service quality best practices.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-8 mt-8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+      <div>
+        &copy; <span id="current-year">2026</span> <strong class="text-slate-700 dark:text-slate-200">Farizqi</strong> — Sidoarjo, Indonesia (UTC+7).
+      </div>
+      <div class="no-print flex items-center gap-4">
+        <a href="mailto:farizqi.work@example.com" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Email</a>
+        <span>•</span>
+        <a href="https://shopee.co.id/fatherlab" target="_blank" rel="noopener noreferrer" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">FatherLab Store</a>
+        <span>•</span>
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors" data-i18n="back_top">Back to Top ↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Modal for Reading Full Work Samples -->
+  <div id="sample-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+        <div>
+          <span id="modal-badge" class="text-[11px] font-mono-code font-semibold text-teal-600 dark:text-teal-400 uppercase tracking-wider">Work Sample</span>
+          <h3 id="modal-title" class="text-lg font-bold text-slate-900 dark:text-white mt-0.5">Document Title</h3>
+        </div>
+        <button onclick="closeSampleModal()" aria-label="Close modal" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div id="modal-body" class="p-6 overflow-y-auto text-sm text-slate-700 dark:text-slate-300 space-y-4 leading-relaxed">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex justify-end">
+        <button onclick="closeSampleModal()" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold hover:opacity-90 transition-opacity" data-i18n="btn_close">
+          Close Preview
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic & Bilingual Dictionary -->
+  <script>
+    // 1. Bilingual Content Dictionary (EN / ID)
+    const i18n = {
+      en: {
+        nav_about: "About",
+        nav_skills: "Competencies",
+        nav_projects: "Experience",
+        nav_samples: "Work Samples",
+        nav_edu: "Education",
+        btn_pdf: "Save PDF",
+        hero_badge: "Open for Remote Roles • Full-Time / Part-Time",
+        cta_email: "Email Me",
+        cta_copy: "Copy Email",
+        snap_title: "Operational Snapshot",
+        snap_1_label: "ISP Subscriber Base",
+        snap_2_label: "Support Tier",
+        snap_3_label: "Channels Handled",
+        snap_4_label: "Languages",
+        about_heading: "About Me",
+        about_p1: "Detail-oriented operational and technical support specialist with hands-on experience managing multi-channel customer inquiries, troubleshooting Tier-1 and Tier-2 internet connectivity issues, and streamlining daily digital workflows. Proven ability to bridge the gap between complex technical systems and everyday users through clear, empathetic communication and structured documentation.",
+        about_p2: "Experienced working across distributed operational teams—coordinating between field technicians, NOC engineers, and administrative staff—while independently managing digital storefronts and building lightweight workflow automations using Google Apps Script.",
+        skills_heading: "Core Competencies",
+        skill_cat_1: "Customer & Remote Support",
+        skill_desc_1: "Frontline communication, structured ticket handling, and clear documentation.",
+        skill_cat_2: "Technical & Networking",
+        skill_desc_2: "ISP field diagnostics, routing protocols, and network monitoring environments.",
+        skill_cat_3: "Systems & Productivity",
+        skill_desc_3: "Cross-platform OS diagnostics, administrative tools, and workflow scripting.",
+        exp_heading: "Featured Experience & Projects",
+        filter_all: "All",
+        filter_support: "Support & IT",
+        filter_network: "Networking",
+        filter_ecom: "E-Commerce & Automation",
+        exp1_title: "Multi-Channel ISP Operations & Technical Support",
+        exp1_b1: "Handled daily inbound calls, live chat inquiries, and on-site connectivity troubleshooting for ~600 residential and SME broadband subscribers.",
+        exp1_b2: "Diagnosed basic router, Wi-Fi, and optical network terminal (ONT) issues while translating technical instructions into simple steps for non-technical users.",
+        exp1_b3: "Managed support tickets, logged diagnostic findings, and escalated complex outages to NOC engineers across MixRadius, Yeastar Linkus, Telegram, and Winbox.",
+        exp2_title: "End-to-End Enterprise Network Lab Simulation (PNETLab)",
+        exp2_sub: "Self-Directed Network Engineering Lab",
+        exp2_b1: "Designed and deployed a multi-router enterprise topology using MikroTik RouterOS (CHR) and Cisco switches inside PNETLab.",
+        exp2_b2: "Configured VLAN segmentation, Inter-VLAN routing, DHCP servers, dynamic OSPF routing, and NAT rules to simulate branch-to-core traffic.",
+        exp2_b3: "Verified packet flow, subnet isolation, and routing table convergence across simulated network segments.",
+        exp3_title: "School IT Infrastructure & Exam System Administration",
+        exp3_b1: "Served as the sole IT Administrator responsible for maintaining Windows desktops, laptops, local networks, and peripheral hardware.",
+        exp3_b2: "Prepared, configured, and monitored computer-based testing (CBT) servers and client workstations to ensure zero downtime during exam periods.",
+        exp3_b3: "Provided hands-on technical support and digital workflow assistance to teachers and school administrative staff.",
+        exp4_title: "E-Commerce Storefront & Customer Operations",
+        exp4_b1: "Built and operated two independent Shopee storefronts specializing in handcrafted genuine leather goods (FatherLab) and custom clear PVC bags (mamamika).",
+        exp4_b2: "Handled pre-sale buyer inquiries, order tracking updates, and post-purchase support directly via live chat with responsive communication standards.",
+        exp4_b3: "Managed product copywriting, visual assets, pricing promotions, inventory tracking, and order fulfillment workflows.",
+        exp5_title: "Workflow Automation & Multi-Tool Operations Analysis",
+        exp5_sub: "Operational Productivity & Information Systems Thesis Research",
+        exp5_b1: "Developed lightweight automation scripts using Google Apps Script to streamline repetitive daily operational reporting and spreadsheet updates.",
+        exp5_b2: "Conducted structured workflow analysis on multi-tool ISP operations (MixRadius, Yeastar Linkus, Telegram, Winbox, The Dude) using Work System Theory to identify tool misfits and practical workarounds.",
+        samples_heading: "Interactive Work Samples",
+        samples_hint: "Click any sample below to inspect documentation style",
+        sample1_title: "Customer-Facing Wi-Fi & ONT Troubleshooting Guide",
+        sample1_desc: "A clear, jargon-free step-by-step guide used to help non-technical home subscribers resolve slow speeds or red LOS indicators before dispatching a technician.",
+        sample2_title: "Structured Ticket Escalation Template (Support to NOC)",
+        sample2_desc: "Standardized diagnostic summary format capturing PPPoE session status, optical RX power, ping/traceroute results, and affected ODP area for rapid NOC resolution.",
+        btn_view_sample: "Read Full Sample Document",
+        edu_heading: "Education & Certifications",
+        edu_status: "In Progress • Thesis Stage",
+        edu_degree: "B.S. in Information Systems (S1 Sistem Informasi)",
+        edu_thesis: "Thesis Focus: Employee experience in multi-tool operational workflows using Work System Theory, misfits, and workarounds.",
+        cert_desc: "Certified training in customer lifecycle communication, CRM ticket management, and service quality best practices.",
+        back_top: "Back to Top ↑",
+        btn_close: "Close Preview"
+      },
+      id: {
+        nav_about: "Tentang",
+        nav_skills: "Kompetensi",
+        nav_projects: "Pengalaman",
+        nav_samples: "Sampel Kerja",
+        nav_edu: "Pendidikan",
+        btn_pdf: "Simpan PDF",
+        hero_badge: "Terbuka untuk Kerja Remote • Full-Time / Part-Time",
+        cta_email: "Kirim Email",
+        cta_copy: "Salin Email",
+        snap_title: "Ringkasan Operasional",
+        snap_1_label: "Basis Pelanggan ISP",
+        snap_2_label: "Level Dukungan",
+        snap_3_label: "Kanal Layanan",
+        snap_4_label: "Bahasa",
+        about_heading: "Tentang Saya",
+        about_p1: "Staf operasional dan dukungan teknis yang teliti dengan pengalaman langsung mengelola layanan pelanggan multi-kanal, memecahkan gangguan konektivitas internet Tier-1 dan Tier-2, serta merapikan alur kerja digital harian. Terampil menjembatani sistem teknis yang kompleks agar mudah dipahami pengguna awam melalui komunikasi yang jelas, empatik, dan dokumentasi terstruktur.",
+        about_p2: "Terbiasa bekerja dalam tim operasional lintas fungsi—berkoordinasi antara teknisi lapangan, engineer NOC, dan staf administrasi—sekaligus mengelola toko daring secara mandiri serta membangun otomasi alur kerja ringan menggunakan Google Apps Script.",
+        skills_heading: "Kompetensi Utama",
+        skill_cat_1: "Layanan Pelanggan & Remote Support",
+        skill_desc_1: "Komunikasi lini depan, pengelolaan tiket terstruktur, dan penulisan dokumentasi.",
+        skill_cat_2: "Teknis & Jaringan",
+        skill_desc_2: "Diagnostik lapangan ISP, protokol routing, serta lingkungan pemantauan jaringan.",
+        skill_cat_3: "Sistem & Produktivitas",
+        skill_desc_3: "Diagnostik OS lintas platform, perangkat administrasi, dan skrip otomasi kerja.",
+        exp_heading: "Pengalaman & Proyek Pilihan",
+        filter_all: "Semua",
+        filter_support: "Support & IT",
+        filter_network: "Jaringan",
+        filter_ecom: "E-Commerce & Otomasi",
+        exp1_title: "Operasional ISP Multi-Kanal & Dukungan Teknis",
+        exp1_b1: "Menangani panggilan masuk, dukungan live chat, serta troubleshooting lapangan harian untuk ±600 pelanggan broadband rumahan dan UMKM.",
+        exp1_b2: "Mendiagnosis kendala dasar router, Wi-Fi, dan terminal optik (ONT) sambil memandu pelanggan non-teknis langkah demi langkah dengan bahasa sederhana.",
+        exp1_b3: "Mengelola tiket layanan, mencatat hasil diagnostik, dan melakukan eskalasi gangguan kompleks ke tim NOC melalui MixRadius, Yeastar Linkus, Telegram, dan Winbox.",
+        exp2_title: "Simulasi Jaringan Enterprise End-to-End (PNETLab)",
+        exp2_sub: "Proyek Lab Mandiri Teknik Jaringan",
+        exp2_b1: "Merancang dan menerapkan topologi jaringan multi-router menggunakan MikroTik RouterOS (CHR) dan switch Cisco di dalam PNETLab.",
+        exp2_b2: "Mengonfigurasi segmentasi VLAN, Inter-VLAN routing, server DHCP, routing dinamis OSPF, dan aturan NAT untuk simulasi lalu lintas antar-cabang.",
+        exp2_b3: "Memverifikasi alur paket, isolasi subnet, dan konvergensi tabel routing di seluruh segmen jaringan simulasi.",
+        exp3_title: "Administrasi Infrastruktur TI Sekolah & Sistem Ujian",
+        exp3_b1: "Bertugas sebagai Admin IT tunggal yang bertanggung jawab merawat komputer desktop Windows, laptop, jaringan lokal, dan perangkat pendukung.",
+        exp3_b2: "Menyiapkan, mengonfigurasi, dan memantau server ujian berbasis komputer (CBT) serta komputer klien agar berjalan tanpa kendala teknis selama ujian.",
+        exp3_b3: "Memberikan dukungan teknis langsung dan bantuan alur kerja digital kepada guru serta staf tata usaha sekolah.",
+        exp4_title: "Operasional Toko E-Commerce & Layanan Pelanggan",
+        exp4_b1: "Membangun dan mengelola dua toko mandiri di Shopee yang berfokus pada produk kulit asli buatan tangan (FatherLab) dan tas PVC bening kustom (mamamika).",
+        exp4_b2: "Menangani pertanyaan prapenjualan, pembaruan status pengiriman, dan dukungan pascapembelian secara langsung melalui fitur chat.",
+        exp4_b3: "Mengelola penulisan deskripsi produk, aset visual promosi, pengaturan harga, stok barang, hingga pemrosesan pesanan.",
+        exp5_title: "Otomasi Alur Kerja & Analisis Operasional Multi-Alat",
+        exp5_sub: "Produktivitas Operasional & Riset Skripsi Sistem Informasi",
+        exp5_b1: "Mengembangkan skrip otomasi ringan menggunakan Google Apps Script untuk mempercepat pelaporan operasional harian dan pembaruan spreadsheet.",
+        exp5_b2: "Melakukan analisis terstruktur pada alur kerja multi-alat ISP (MixRadius, Yeastar Linkus, Telegram, Winbox, The Dude) menggunakan kerangka Work System Theory untuk mengidentifikasi misfit dan workaround.",
+        samples_heading: "Sampel Kerja Interaktif",
+        samples_hint: "Klik salah satu sampel di bawah untuk melihat gaya dokumentasi",
+        sample1_title: "Panduan Troubleshooting Wi-Fi & ONT untuk Pelanggan",
+        sample1_desc: "Panduan langkah demi langkah bebas istilah teknis rumit untuk membantu pelanggan rumahan mengatasi koneksi lambat atau lampu LOS merah sebelum kunjungan teknisi.",
+        sample2_title: "Template Eskalasi Tiket Terstruktur (Support ke NOC)",
+        sample2_desc: "Format ringkasan diagnostik standar yang memuat status sesi PPPoE, daya optik RX, hasil ping/traceroute, dan area ODP terdampak agar tim NOC cepat menindaklanjuti.",
+        btn_view_sample: "Baca Dokumen Sampel Lengkap",
+        edu_heading: "Pendidikan & Sertifikasi",
+        edu_status: "Sedang Berjalan • Tahap Skripsi",
+        edu_degree: "S1 Sistem Informasi (B.S. in Information Systems)",
+        edu_thesis: "Fokus Skripsi: Pengalaman karyawan dalam alur kerja operasional multi-alat menggunakan Work System Theory, misfit, dan workaround.",
+        cert_desc: "Pelatihan tersertifikasi mengenai komunikasi siklus pelanggan, pengelolaan tiket CRM, dan praktik terbaik kualitas layanan.",
+        back_top: "Kembali ke Atas ↑",
+        btn_close: "Tutup Pratinjau"
+      }
+    };
+
+    // Sample Modal Content Data
+    const workSamples = {
+      sample1: {
+        badge: "Sample #01 • Customer SOP (Tier-1)",
+        title: "Customer-Facing Wi-Fi & ONT Troubleshooting Guide",
+        html: `
+          <div class="bg-slate-50 dark:bg-slate-950 p-4 rounded-xl border border-slate-200 dark:border-slate-800 space-y-3">
+            <p class="font-semibold text-slate-900 dark:text-white">Scenario: Subscriber reports "No Internet" or "Slow Wi-Fi" via Live Chat</p>
+            <p class="text-xs text-slate-500">Goal: Resolve 70%+ of basic connectivity issues remotely within 5–10 minutes without dispatching a field technician.</p>
+          </div>
+          <div class="space-y-3">
+            <h4 class="font-bold text-slate-900 dark:text-white">Step 1: Check Indicator Lights on the Fiber Modem (ONT)</h4>
+            <ul class="list-disc list-inside space-y-1.5 text-slate-600 dark:text-slate-300">
+              <li><strong>PON / Internet Light Solid Green:</strong> Optical signal is normal. Proceed to Step 2.</li>
+              <li><strong>LOS Light Blinking Red:</strong> Fiber optic signal loss detected (bent patch cord or area outage). Ask the customer to gently check if the yellow/blue fiber cable is loose, then log a field ticket if unresolved.</li>
+            </ul>
+            <h4 class="font-bold text-slate-900 dark:text-white pt-2">Step 2: Perform a Clean Power Cycle</h4>
+            <ol class="list-decimal list-inside space-y-1.5 text-slate-600 dark:text-slate-300">
+              <li>Press the power button or unplug the modem adapter from the wall outlet.</li>
+              <li>Wait for <strong>30 full seconds</strong> so the local cache and IP lease clear properly.</li>
+              <li>Plug the power back in and wait 2 minutes until Wi-Fi lights stabilize.</li>
+            </ol>
+            <h4 class="font-bold text-slate-900 dark:text-white pt-2">Step 3: Isolate Device vs. Network Issue</h4>
+            <p class="text-slate-600 dark:text-slate-300">Ask the user to toggle Airplane Mode on their phone and test loading a lightweight webpage. If only one device fails while others work, guide them to "Forget Network" and reconnect using the Wi-Fi password.</p>
+          </div>
+        `
+      },
+      sample2: {
+        badge: "Sample #02 • NOC Escalation Log (Tier-2)",
+        title: "Structured Ticket Escalation Template (Support → NOC)",
+        html: `
+          <p class="text-xs text-slate-500 mb-2">Used when a subscriber issue requires MikroTik PPPoE inspection, OLT port reset, or upstream routing verification by NOC engineers:</p>
+          <pre class="font-mono-code text-xs bg-slate-950 text-teal-300 p-4 rounded-xl overflow-x-auto border border-slate-800 leading-relaxed">[ESCALATION TICKET #INC-2048]
+Priority      : High (Multiple Users in Same ODP)
+Customer ID   : ALF-0412 (Residential SME)
+ODP / Area    : ODP-TGL-08 / Tanggulangin Sector B
+Symptom       : Intermittent packet loss & high latency (>180ms) since 19:15 WIB
+
+--- Tier-1 & Tier-2 Diagnostics Completed ---
+1. MixRadius Status   : Active / Paid (No billing isolation)
+2. PPPoE Uptime       : Reconnecting every 4-6 minutes (Winbox log verified)
+3. ONT Optical RX     : -26.8 dBm (Degraded; threshold > -25.0 dBm)
+4. Local Ping Test    : Gateway 10.x.x.1 = 1ms | 8.8.8.8 = 185ms (12% loss)
+5. Neighbor Check     : 3 subscribers on ODP-TGL-08 showing identical RX drop
+
+Action Requested:
+Please verify OLT PON port signal stability and confirm if field splicing team dispatch is required for ODP-TGL-08.</pre>
+        `
+      }
+    };
+
+    let currentLang = 'en';
+
+    // 2. Language Switcher Function
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      // Update toggle button active states
+      const btnEn = document.getElementById('btn-lang-en');
+      const btnId = document.getElementById('btn-lang-id');
+      if (lang === 'en') {
+        btnEn.className = "px-2.5 py-1 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-800 text-teal-600 dark:text-teal-400 shadow-sm";
+        btnId.className = "px-2.5 py-1 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+      } else {
+        btnId.className = "px-2.5 py-1 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-800 text-teal-600 dark:text-teal-400 shadow-sm";
+        btnEn.className = "px-2.5 py-1 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+      }
+
+      // Translate all elements with data-i18n attribute
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang] && i18n[lang][key]) {
+          el.textContent = i18n[lang][key];
+        }
+      });
+
+      showToast(lang === 'en' ? 'Language switched to English' : 'Bahasa diubah ke Bahasa Indonesia');
+    }
+
+    // 3. Dark / Light Theme Toggle
+    function toggleTheme() {
+      const htmlEl = document.documentElement;
+      htmlEl.classList.toggle('dark');
+      const isDark = htmlEl.classList.contains('dark');
+      localStorage.setItem('farizqi-theme', isDark ? 'dark' : 'light');
+    }
+
+    // Initialize Theme on Load
+    (function initTheme() {
+      const savedTheme = localStorage.getItem('farizqi-theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+
+    // 4. Category Filter for Experience & Projects
+    function filterProjects(category) {
+      // Update button styles
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.getAttribute('data-filter') === category) {
+          btn.className = "filter-btn active px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-600 text-white shadow-sm transition-all";
+        } else {
+          btn.className = "filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-teal-500 transition-all";
+        }
+      });
+
+      // Filter project cards
+      document.querySelectorAll('.project-card').forEach(card => {
+        const categories = card.getAttribute('data-category').split(' ');
+        if (category === 'all' || categories.includes(category)) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // 5. Interactive Sample Modal Controls
+    function openSampleModal(sampleKey) {
+      const sample = workSamples[sampleKey];
+      if (!sample) return;
+
+      document.getElementById('modal-badge').textContent = sample.badge;
+      document.getElementById('modal-title').textContent = sample.title;
+      document.getElementById('modal-body').innerHTML = sample.html;
+
+      const modal = document.getElementById('sample-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSampleModal() {
+      const modal = document.getElementById('sample-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Close modal on backdrop click or Escape key
+    document.getElementById('sample-modal').addEventListener('click', function(e) {
+      if (e.target === this) closeSampleModal();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeSampleModal();
+    });
+
+    // 6. Clipboard Copy Utility (Using execCommand fallback for universal compatibility)
+    function copyContact(text, label) {
+      const tempInput = document.createElement('input');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(`${label} copied: ${text}`);
+      } catch (err) {
+        showToast(`Contact: ${text}`);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // 7. Toast Notification Helper
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+
+    // 8. Live WIB (UTC+7) Clock for Remote Recruiters
+    function updateClock() {
+      try {
+        const now = new Date();
+        const options = {
+          timeZone: 'Asia/Jakarta',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        };
+        const timeString = new Intl.DateTimeFormat('en-GB', options).format(now);
+        document.getElementById('live-clock').textContent = timeString;
+      } catch (e) {
+        document.getElementById('live-clock').textContent = 'UTC+7';
+      }
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+  </script>
+</body>
+</html>
